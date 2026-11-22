@@ -50,11 +50,19 @@ if st.button("Calculate the surface of triangle"):
     surface_2 = (lb * lh) / 2
     st.success(f"The surface of the triangle is: **{surface_2}** (m²)")
     
-# hight = float(input("Enter the hight in (m) : "))
+    
+# 3 Calculate the surface of losange#
 
-# surface = (base * hight) / 2
+st.title("Calculate the surface of losange")
+st.write("Enter your base(dimension) and height below to calculate the surface of a losange.")
 
-# print("The surface is equal to : ", surface, "m²")
+b = st.number_input("Enter the base in (m) : ")
+h = st.number_input("Enter the height in (m) : ")
+
+if st.button("Calcul the surface of losange"):
+    
+    surface_3 = (b * h)
+    st.success(f"The surface of the losange is: **{surface_3}** (m²)") 
 
 
 

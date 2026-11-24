@@ -64,6 +64,18 @@ if st.button("Calcul the surface of losange"):
     surface_3 = (b * h)
     st.success(f"The surface of the losange is: **{surface_3}** (m²)") 
 
+# 3.1 Calculate the perimeter of losange#
+
+st.title("Calculate the perimeter of losange")
+st.write("Enter your side below to calculate the perimeter of a losange.")
+
+side = st.number_input("Enter the side in (m) : ", min_value = 0.0)
+
+if st.button("calculate the perimeter of losange"):
+    
+    perimeter_2 = side * 4
+    st.success(f"The perimeter of the losange is : **{perimeter_2}** (m)")
+
 
 
 

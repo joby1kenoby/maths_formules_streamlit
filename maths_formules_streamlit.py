@@ -77,5 +77,26 @@ if st.button("calculate the perimeter of losange"):
     st.success(f"The perimeter of the losange is : **{perimeter_2}** (m)")
 
 
+# 4. Calculate the area of parallelogramme #
+
+st.title("Area of parallelogramme")
+st.write("Enter your measurements below to calculate the area of a parallelogramme.")
+
+b2 = st.number_input("Enter the base in (m)", min_value = 0.0)
+h2 = st.number_input("Enter the height in (m)", min_value = 0.0)
+
+if st.button("Calculate the area of parallelogramme"):
+    surface_4 = b2 * h2
+    st.success(f"The area of the parallelogramme is: **{surface_4}** (m²)")
+
+
+
+# base = float(input("Enter the base in (m) : "))
+# hight = float(input("Enter the hight in (m) : "))
+
+# surface = base * hight
+# print("The surface is equal to : ", surface, "m²")
+
+
 
 

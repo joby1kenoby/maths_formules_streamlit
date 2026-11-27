@@ -1,6 +1,7 @@
 
 
 import streamlit as st 
+from decimal import Decimal
 
 st.title("Calculate the surface of square/rectangle")
 st.write ("Enter your dimensions below to calculate the surface of a square or rectangle.")

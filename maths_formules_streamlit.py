@@ -92,7 +92,7 @@ h2 = st.number_input("Enter the height in (m)", min_value = 0.0)
 if st.button("Calculate the area of parallelogramme"):
     surface_4 = b2 * h2
     rounded_up = math.ceil(surface_4)
-    st.success(f"The area of the parallelogramme is: **{surface_4}** (m²)")
+    st.success(f"The area of the parallelogramme is: **{rounded_up}** (m²)")
 
 
 

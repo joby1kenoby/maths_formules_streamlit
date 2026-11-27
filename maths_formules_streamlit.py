@@ -83,16 +83,16 @@ if st.button("calculate the perimeter of losange"):
 import math
 import streamlit as st
 
-st.title("Area of parallelogramme")
-st.write("Enter your measurements below to calculate the area of a parallelogramme.")
+st.title("Area of parallelogram")
+st.write("Enter your measurements below to calculate the area of a parallelogram.")
 
 b2 = st.number_input("Enter the base in (m)", min_value = 0.0)
 h2 = st.number_input("Enter the height in (m)", min_value = 0.0)
 
-if st.button("Calculate the area of parallelogramme"):
+if st.button("Calculate the area of parallelogram"):
     surface_4 = b2 * h2
     rounded_up = math.ceil(surface_4)
-    st.success(f"The area of the parallelogramme is: **{rounded_up}** (m²)")
+    st.success(f"The area of the parallelogram is: **{rounded_up}** (m²)")
 
 
 

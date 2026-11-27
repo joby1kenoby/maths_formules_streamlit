@@ -1,7 +1,7 @@
 
 
 import streamlit as st 
-from decimal import Decimal
+
 
 st.title("Calculate the surface of square/rectangle")
 st.write ("Enter your dimensions below to calculate the surface of a square or rectangle.")
@@ -80,6 +80,9 @@ if st.button("calculate the perimeter of losange"):
 
 # 4. Calculate the area of parallelogramme #
 
+import math
+import streamlit as st
+
 st.title("Area of parallelogramme")
 st.write("Enter your measurements below to calculate the area of a parallelogramme.")
 
@@ -88,6 +91,7 @@ h2 = st.number_input("Enter the height in (m)", min_value = 0.0)
 
 if st.button("Calculate the area of parallelogramme"):
     surface_4 = b2 * h2
+    rounded_up = math.ceil(surface_4)
     st.success(f"The area of the parallelogramme is: **{surface_4}** (m²)")
 
 

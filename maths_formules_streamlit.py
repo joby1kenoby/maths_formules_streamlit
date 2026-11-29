@@ -78,7 +78,7 @@ if st.button("calculate the perimeter of losange"):
     st.success(f"The perimeter of the losange is : **{perimeter_2}** (m)")
 
 
-# 4. Calculate the area of parallelogramme #
+# 4. Calculate the area of parallelogram #
 
 import math
 import streamlit as st
@@ -95,12 +95,21 @@ if st.button("Calculate the area of parallelogram"):
     st.success(f"The area of the parallelogram is: **{rounded_up}** (m²)")
 
 
+# 5. Calculate the perimeter of parallelogram #
 
-# base = float(input("Enter the base in (m) : "))
-# hight = float(input("Enter the hight in (m) : "))
+st.title("Perimeter of parallelogram")
+st.write("Enter your measurements below to calculate the perimeter of a parallelogram")
 
-# surface = base * hight
-# print("The surface is equal to : ", surface, "m²")
+b3 =st.number_input("Enter the base in (m) : ", min_value = 0.0)
+s3= st.number_input("Enter the side in (m) : ", min_value = 0.0)
+
+if st.button("Calculate the perimeter of parallelogram"):
+
+    perimeter3 = (b3 + s3) * 2
+    rounded_up_2 = math.ceil(perimeter3)   
+    st.success(f"The perimeter of the parallelogram is equal to : **{perimeter3}** (m)")
+
+
 
 
 

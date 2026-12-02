@@ -97,6 +97,9 @@ if st.button("Calculate the area of parallelogram"):
 
 # 5. Calculate the perimeter of parallelogram #
 
+import math
+import streamlit as st
+
 st.title("Parallelogram perimeter")
 st.write("Enter your measurements.")
 

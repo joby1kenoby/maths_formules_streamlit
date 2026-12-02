@@ -60,7 +60,7 @@ st.write("Enter your base(dimension) and height below to calculate the surface o
 l3 = st.number_input("Enter the base in (m) : ", min_value=0.0, key = "l3")
 l4 = st.number_input("Enter the height in (m) : ", min_value=0.0, key = "l4")
 
-if st.button("Calcul the surface of losange"):
+if st.button("Calculate the surface of losange"):
     
     surface_3 = (l3 * l4)
     st.success(f"The surface of the losange is: **{surface_3}** (m²)") 
@@ -70,11 +70,11 @@ if st.button("Calcul the surface of losange"):
 st.title("Calculate the perimeter of losange")
 st.write("Enter your side below to calculate the perimeter of a losange.")
 
-length = st.number_input("Enter the side in (m) : ", min_value = 0.0, key = "length")
+side = st.number_input("Enter the side in (m) : ", min_value = 0.0, key = "side")
 
 if st.button("calculate the perimeter of losange"):
     
-    perimeter_2 = length * 4
+    perimeter_2 = side * 4
     st.success(f"The perimeter of the losange is : **{perimeter_2}** (m)")
 
 
@@ -86,11 +86,11 @@ import streamlit as st
 st.title("Area of parallelogram")
 st.write("Enter your measurements below to calculate the area of a parallelogram.")
 
-length = st.number_input("Enter the base in (m)", min_value = 0.0, key = "length")
-width = st.number_input("Enter the height in (m)", min_value = 0.0, key = "width")
+l5 = st.number_input("Enter the base in (m)", min_value = 0.0, key = "l5")
+l6 = st.number_input("Enter the height in (m)", min_value = 0.0, key = "l6")
 
 if st.button("Calculate the area of parallelogram"):
-    surface_4 = length * width
+    surface_4 = l5 * l6
     rounded_up = math.ceil(surface_4)
     st.success(f"The area of the parallelogram is: **{rounded_up}** (m²)")
 
@@ -103,12 +103,12 @@ import streamlit as st
 st.title("Parallelogram perimeter")
 st.write("Enter your measurements.")
 
-length = st.number_input("Enter the base in (m)", min_value = 0.0, key = "length")
-width = st.number_input("Enter the side in (m)", min_value = 0.0, key = "width")
+l7 = st.number_input("Enter the base in (m)", min_value = 0.0, key = "l7")
+l8 = st.number_input("Enter the side in (m)", min_value = 0.0, key = "l8")
 
 if st.button("Calculate the perimeter of parallelogram"):
 
-    perimeter_3 = (length + width) * 2
+    perimeter_3 = (l7 + l8) * 2
     rounded_up_ = math.ceil(perimeter_3)   
     st.success(f"The perimeter of the parallelogram is equal to : **{rounded_up_}** (m)")
 

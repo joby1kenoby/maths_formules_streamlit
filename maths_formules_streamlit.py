@@ -103,12 +103,12 @@ import streamlit as st
 st.title("Parallelogram perimeter")
 st.write("Enter your measurements.")
 
-b3 = st.number_input("Enter the base in (m)", min_value = 0.0)
-s3 = st.number_input("Enter the side in (m)", min_value = 0.0)
+base_3 = st.number_input("Enter the base in (m)", min_value = 0.0)
+side_3 = st.number_input("Enter the side in (m)", min_value = 0.0)
 
 if st.button("Calculate the perimeter of parallelogram"):
 
-    perimeter_3 = (b3 + s3) * 2
+    perimeter_3 = (base_3 + side_3) * 2
     rounded_up_2 = math.ceil(perimeter_3)   
     st.success(f"The perimeter of the parallelogram is equal to : **{rounded_up_2}** (m)")
 

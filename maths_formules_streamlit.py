@@ -97,17 +97,17 @@ if st.button("Calculate the area of parallelogram"):
 
 # 5. Calculate the perimeter of parallelogram #
 
-st.title("Perimeter of parallelogram")
+st.title("Parallelogram perimeter")
 st.write("Enter your measurements.")
 
-b3_1 = st.number_input("Enter the base in (m)", min_value = 0.0)
-s3_1 = st.number_input("Enter the side in (m)", min_value = 0.0)
+b3 = st.number_input("Enter the base in (m)", min_value = 0.0)
+s3 = st.number_input("Enter the side in (m)", min_value = 0.0)
 
 if st.button("Calculate the perimeter of parallelogram"):
 
-    perimeter_3 = (b3_1 + s3_1) * 2
-    rounded_up = math.ceil(perimeter_3)   
-    st.success(f"The perimeter of the parallelogram is equal to : **{rounded_up}** (m)")
+    perimeter_3 = (b3 + s3) * 2
+    rounded_up_2 = math.ceil(perimeter_3)   
+    st.success(f"The perimeter of the parallelogram is equal to : **{rounded_up_2}** (m)")
 
 
 

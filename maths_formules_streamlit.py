@@ -141,7 +141,7 @@ if st.button("Calculate the perimeter of parallelogram"):
 
 # 6. Calculate the trapeze area #
 
-st.title("trapeze area")
+st.title("Trapeze area")
 st.write("Enter your measurements below to calculate the area of a trapeze.")
 
 tall_base = st.number_input("Enter the tall base in (m) : ", min_value = 0.0, key = "tall_base")

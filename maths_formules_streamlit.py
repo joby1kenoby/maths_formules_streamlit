@@ -1,5 +1,30 @@
 
 
+"""
+    streamlit.errors.StreamlitDuplicateElementId: There are multiple `number_input` elements with the same auto-generated ID. 
+    When this element is created, it is assigned an internal ID based on the element type and provided parameters. 
+    Multiple elements with the same type and parameters will cause this error.
+
+    To fix this error, please pass a unique `key` argument to the `number_input` element. 
+    
+
+Python
+    
+import streamlit as st
+
+# Without keys, these would conflict because they have the same label and parameters
+
+age_user = st.number_input("Enter age", min_value=0, key="age_user")
+age_spouse = st.number_input("Enter age", min_value=0, key="age_spouse")
+
+"""
+
+
+
+
+
+
+
 import streamlit as st 
 
 
@@ -111,6 +136,32 @@ if st.button("Calculate the perimeter of parallelogram"):
     perimeter_3 = (l7 + l8) * 2
     rounded_up_ = math.ceil(perimeter_3)   
     st.success(f"The perimeter of the parallelogram is equal to : **{rounded_up_}** (m)")
+    
+    
+
+# 6. Calculate the trapeze area #
+
+st.title("trapeze area")
+st.write("Enter your measurements below to calculate the area of a trapeze.")
+
+tall_base = st.number_input("Enter the tall base in (m) : ", min_value = 0.0, key = "tall_base")
+small_base = st.number_input("Enter the small base in (m) : ", min_value = 0.0, key = "small_base")
+hight = st.number_input("Enter the height in (m) : ", min_value = 0.0, key = "hight") 
+
+if st.button("Calculate the area of trapeze"):
+    surface_5 = ((tall_base + small_base)/2) * hight
+    rounded_up = math.ceil(surface_5)
+    st.success(f"the trapeze area is equal to : **{rounded_up}** (m²)")
+    
+    
+
+# tall_base = float(input("Enter the tall base in (m) : "))
+# hight = float(input("Enter the hight in (m) : "))
+# small_base = float(input("Enter the small base in (m) : "))
+
+# surface = ((tall_base + small_base) / 2) * hight
+
+# print("The surface is equal to : ", surface, "m²")
 
 
 

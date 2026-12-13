@@ -155,13 +155,22 @@ if st.button("Calculate the area of trapeze"):
     
     
 
-# tall_base = float(input("Enter the tall base in (m) : "))
-# hight = float(input("Enter the hight in (m) : "))
-# small_base = float(input("Enter the small base in (m) : "))
+# 7.  Calculate the perimeter of trapeze#
 
-# surface = ((tall_base + small_base) / 2) * hight
+st.title("Trapeze perimeter")
+st.write("Enter your measurements below to calculate the perimeter of a trapeze.")
 
-# print("The surface is equal to : ", surface, "m²")
+side_1 = st.number_input("Enter the side_1 in (m) : ", min_value = 0.0, key = "side_1")
+side_2 = st.number_input("Enter the side_2 in (m) : ", min_value = 0.0, key = "side_2")
+side_3 = st.number_input("Enter the side_3 in (m) : ", min_value = 0.0, key = "side_3")
+side_4 = st.number_input("Enter the side_4 in (m) : ", min_value = 0.0, key = "side_4")
+
+if st.button("Calculate the perimeter of trapeze"):
+    perimeter_4 = side_1 + side_2 + side_3 + side_4
+    rounded_up = math.ceil(perimeter_4)
+    st.success(f" The trapeze perimeter is equal to: **{rounded_up}** (m)")
+    
+    
 
 
 

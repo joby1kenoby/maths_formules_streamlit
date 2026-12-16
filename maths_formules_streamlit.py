@@ -183,7 +183,8 @@ if st.button("Calculate the triangle rectangle area"):
     
     formule_hypo = ((adjascent_side**2) + (opposite_side**2)) ** 0.5
     rounded_up = math.ceil(formule_hypo)
-    st.success(f"The triangle rectangle area is equal exactly to :  **{formule_hypo}** (m²)", f"surrounded to  **{rounded_up}** (m²)")
+    st.success(f"The triangle rectangle area is equal exactly to :  **{formule_hypo}** (m²)")
+    st.success(f"Surrounded to :  **{rounded_up}** (m²)")
 
 
 

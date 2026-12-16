@@ -170,7 +170,21 @@ if st.button("Calculate the perimeter of trapeze"):
     rounded_up = math.ceil(perimeter_4)
     st.success(f" The trapeze perimeter is equal to: **{rounded_up}** (m)")
     
+
+# 8. Calculate the area of rectangle triangle#
+
+st.title("Calculate the triangle rectangle area")
+st.write("Input your measurements below to calculate the triangle rectangle area.")
+
+adjascent_side = st.number_input("Enter the adjascent side_ in (m) : ", min_value =  0.0, key = "adjascent_side" )
+opposite_side = st.number_input("Enter the opposite side_ in (m) : ", min_value = 0.0, key = "opposite_side")
+
+if st.button("Calculate the triangle rectangle area"):
     
+    formule_hypo = ((adjascent_side**2) + (opposite_side**2)) ** 0.5
+    rounded_up = math.ceil(formule_hypo)
+    st.success(f"The triangle rectangle area is equal to : **{rounded_up}** (m²)")
+
 
 
 

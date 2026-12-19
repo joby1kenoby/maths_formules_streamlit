@@ -187,8 +187,18 @@ if st.button("Calculate the triangle rectangle area"):
     st.success(f"Surrounded to :  **{rounded_up}** (m²)")
 
 
+# 9. Calculate the volume of a cube#
 
+st.title("Calculate the volume of a cube")
+st.write("Input your measurements below to calculate the volume of a cube.")
 
+side_a = st.number_input("Enter the side_a in (m) : ", min_value = 0.0, key = "side_a")
+side_b = st.number_input("Enter the side b in (m) : ", min_value = 0.0, key = "side_b")
+side_c = st.number_input("Enter the side c in (m) : ", min_value = 0.0, key = "side_c")
 
-
-
+if st.button("Calculate the volume of a cube"):
+    
+    cube_volume = side_a * side_b * side_c
+    rounded_up = math.ceil(cube_volume)
+    st.success(f"The volume of the cube is equal to : **{cube_volume}** (m³)")
+    st.success(f"The volume of the cube is equal to : **{rounded_up}** (m³)")

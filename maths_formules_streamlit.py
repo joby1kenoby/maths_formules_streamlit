@@ -26,6 +26,7 @@ age_spouse = st.number_input("Enter age", min_value=0, key="age_spouse")
 
 
 import streamlit as st 
+import math
 
 
 st.title("Calculate the surface of square/rectangle")
@@ -202,3 +203,20 @@ if st.button("Calculate the volume of a cube"):
     rounded_up = math.ceil(cube_volume)
     st.success(f"The volume of the cube is equal to : **{cube_volume}** (m³)")
     st.success(f"The volume of the cube is equal to : **{rounded_up}** (m³)")
+
+
+# 10. Calculate the volume of a cylinder#
+
+st.title("Calculate the volume of a cylinder")
+st.write("Input your measurements below to calculate the volume of a cylinder.")
+
+pi = math.pi
+radius_1 =st.number_input("Enter the radius in (m): ", min_value = 0.0, key = "radius_1")
+height_1 = st.number_input("Enter the height in (m): ", min_value = 0.0, key = "height_1")
+
+if st.button("Calculate the volume of a cylinder"):
+
+    volume_cylinder = pi * (radius_1 ** 2) * height_1
+    rounded_up = math.ceil(volume_cylinder)
+    st.success(f"The volume ot the cylinder is equal to : **{volume_cylinder}** (m³)")
+    st.success(f"Surrounded to : **{rounded_up}** (m³)")  

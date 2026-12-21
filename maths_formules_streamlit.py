@@ -223,12 +223,16 @@ if st.button("Calculate the volume of a cylinder"):
 
 # 11. Calculate the volume of a hollow cylinder#
 
+st.title("Calculate the volume of a hollow cylinder")
+st.write("Input your measurements below to calculate the volume of a cylinder.")
+
 pi = math.pi
 radius_ext = st.number_input("Enter the external radius in (m): ", min_value = 0.0, key = "radius_ext")
 radius_int = st.number_input("Enter the internal radius in (m): ", min_value = 0.0, key = "radius_int")
 height = st.number_input("Enter the height in (m): ", min_value = 0.0, key = "height")
 
 if st.button("Calculate the volume of a hollow cylinder"):
+    
     volume_cylindre_creux = pi * height * (radius_ext ** 2 - radius_int ** 2)
     rounded_up = math.ceil(volume_cylindre_creux)
     st.success(f"The volume of the hollow cylinder is equal to : **{volume_cylindre_creux}** (m³)")

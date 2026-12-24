@@ -78,7 +78,7 @@ while run_animation:
 if not run_animation:
     tree_placeholder.markdown(build_tree(twinkle=False), unsafe_allow_html=True)
 
-st.success("Merry Xmas!")
+
 
 
 

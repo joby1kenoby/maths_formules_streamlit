@@ -29,29 +29,8 @@ import streamlit as st
 import math
 
 
-## Merry Xmas Tree ##
 
-import streamlit as st
-
-st.title("🎄 Holiday Tree")
-
-# Build the tree as a list of lines
-tree_lines = []
-
-for layer in range(3):
-    for i in range(layer + 1, layer + 5):
-        tree_lines.append(" " * (6 - i) + "*" * (2 * i - 1))
-
-for i in range(2):
-    tree_lines.append(" " * 4 + "|||")
-
-# Join the lines with newlines and display in a monospace block
-tree_art = "\n".join(tree_lines)
-st.code(tree_art, language=None)
-
-st.success("Merry Xmas!")
-
-
+## Merry Xmas Tree Animation ##
 import random
 import time
 import streamlit as st

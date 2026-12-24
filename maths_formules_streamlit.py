@@ -69,6 +69,7 @@ def build_tree(twinkle=True):
 
 if run_animation:
     st.snow()
+st.success("Merry Xmas!")
 
 while run_animation:
     tree_placeholder.markdown(build_tree(twinkle=True), unsafe_allow_html=True)

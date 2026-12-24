@@ -58,50 +58,45 @@ import streamlit as st
 
 st.title("🎄 Animated Holiday Tree")
 
-# Toggle button to start/stop the animation
 run_animation = st.toggle("Turn on the lights! ✨", value=True)
-
-# Use an empty placeholder so we can overwrite the tree in place
 tree_placeholder = st.empty()
 
 
 def build_tree(twinkle=True):
-    tree_lines = []
-    # Ornaments to swap in for twinkling lights
     lights = ["🔴", "🟡", "🔵", "⚪", "🟢"]
-
-    # Add a star at the very top
-    tree_lines.append(" " * 5 + "⭐")
+    tree_lines = ["⭐"]  # Star at the top
 
     for layer in range(3):
         for i in range(layer + 1, layer + 5):
-            row = " " * (6 - i)
+            row = ""
             for _ in range(2 * i - 1):
-                # 25% chance a branch becomes a twinkling light
                 if twinkle and random.random() < 0.25:
                     row += random.choice(lights)
                 else:
-                    row += "🟩"  # Green block for monospace-like width
+                    row += "🟩"
             tree_lines.append(row)
 
-    for i in range(2):
-        tree_lines.append(" " * 4 + "🟫🟫")
+    for _ in range(2):
+        tree_lines.append("🟫🟫")
 
-    return "\n".join(tree_lines)
+    # Join with HTML line breaks and center the entire block
+    tree_html = "<br>".join(tree_lines)
+    return f"""
+    <div style="text-align: center; font-size: 20px; line-height: 1.2;">
+        {tree_html}
+    </div>
+    """
 
 
-# Optional: trigger Streamlit's built-in snow effect once
 if run_animation:
     st.snow()
 
-# Animation loop
 while run_animation:
-    tree_placeholder.text(build_tree(twinkle=True))
-    time.sleep(0.5)  # Speed of the twinkle (0.5 seconds per frame)
+    tree_placeholder.markdown(build_tree(twinkle=True), unsafe_allow_html=True)
+    time.sleep(0.5)
 
-# Static tree when toggled off
 if not run_animation:
-    tree_placeholder.text(build_tree(twinkle=False))
+    tree_placeholder.markdown(build_tree(twinkle=False), unsafe_allow_html=True)
 
 st.success("Merry Xmas!")
 

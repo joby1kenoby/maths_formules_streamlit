@@ -52,6 +52,63 @@ st.code(tree_art, language=None)
 st.success("Merry Xmas!")
 
 
+import random
+import time
+import streamlit as st
+
+st.title("🎄 Animated Holiday Tree")
+
+# Toggle button to start/stop the animation
+run_animation = st.toggle("Turn on the lights! ✨", value=True)
+
+# Use an empty placeholder so we can overwrite the tree in place
+tree_placeholder = st.empty()
+
+
+def build_tree(twinkle=True):
+    tree_lines = []
+    # Ornaments to swap in for twinkling lights
+    lights = ["🔴", "🟡", "🔵", "⚪", "🟢"]
+
+    # Add a star at the very top
+    tree_lines.append(" " * 5 + "⭐")
+
+    for layer in range(3):
+        for i in range(layer + 1, layer + 5):
+            row = " " * (6 - i)
+            for _ in range(2 * i - 1):
+                # 25% chance a branch becomes a twinkling light
+                if twinkle and random.random() < 0.25:
+                    row += random.choice(lights)
+                else:
+                    row += "🟩"  # Green block for monospace-like width
+            tree_lines.append(row)
+
+    for i in range(2):
+        tree_lines.append(" " * 4 + "🟫🟫")
+
+    return "\n".join(tree_lines)
+
+
+# Optional: trigger Streamlit's built-in snow effect once
+if run_animation:
+    st.snow()
+
+# Animation loop
+while run_animation:
+    tree_placeholder.text(build_tree(twinkle=True))
+    time.sleep(0.5)  # Speed of the twinkle (0.5 seconds per frame)
+
+# Static tree when toggled off
+if not run_animation:
+    tree_placeholder.text(build_tree(twinkle=False))
+
+st.success("Merry Xmas!")
+
+
+
+
+
 
 # 1. Calculate the surface of square/rectangle #
 

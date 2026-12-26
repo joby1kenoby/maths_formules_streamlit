@@ -296,3 +296,17 @@ if st.button("Calculate the volume of a hollow cylinder"):
     rounded_up = math.ceil(volume_cylindre_creux)
     st.success(f"The volume of the hollow cylinder is equal to : **{volume_cylindre_creux}** (m³)")
     st.success(f"Surrounded to : **{rounded_up}** (m³)")
+    
+# 12. Calculathe the pyramid's volume #
+
+st.title("Calculate the volume of a pyramid")
+st.write("Input your measurements below to calculate the volume of a pyramid.")
+
+base_3 = st.number_input("Enter the base in (m):", min_value = 0.0, key = "base_3")
+height_3 = st.number_input("Enter the height in (m):", min_value = 0.0, key = "height_3")
+
+if st.button("Calculate the volume of a pyramid"): 
+    pyramid_volume = (base_3 * height_3) / 3
+    rounded_up = math.ceil(pyramid_volume)
+    st.success(f"The volume of the pyramid is equal to : **{pyramid_volume}** (m³)")
+    st.success(f"Surrounded to : **{rounded_up}** (m³)")

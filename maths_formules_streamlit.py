@@ -310,3 +310,20 @@ if st.button("Calculate the volume of a pyramid"):
     rounded_up = math.ceil(pyramid_volume)
     st.success(f"The volume of the pyramid is equal to : **{pyramid_volume}** (m³)")
     st.success(f"Surrounded to : **{rounded_up}** (m³)")
+    
+
+# 13. Sphere volume #
+
+st.title("Calculate the volume of a sphere")
+st.write("Input your measurements below to calculate the volume of a sphere.")
+
+pi = math.pi
+radius_4 = st.number_input("Enter the radius in (m):", min_value = 0.0, key = "radius_4")
+
+if st.button("Calculate the volume of a sphere"):
+    sphere_volume = (4/3) * pi * (radius_4 ** 3)
+    rounded_up = math.ceil(sphere_volume)
+    st.success(f"The volume of the sphere is equal to : **{sphere_volume}** (m³)") 
+    st.success(f"Surrounded to_ **{rounded_up}** (m³)")
+    
+    

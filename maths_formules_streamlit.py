@@ -80,7 +80,7 @@ with col2:
 st.divider()
 
 # 5. Live Countdown to Midnight (Jan 1, 2027)
-now = datetime.now()
+now = datetime.now(2026, 31, 12, 0, 0, 0)
 new_year = datetime(2027, 1, 1, 0, 0, 0)
 time_left = new_year - now
 

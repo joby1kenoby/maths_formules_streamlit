@@ -36,9 +36,9 @@ age_spouse = st.number_input("Enter age", min_value=0, key="age_spouse")
 #        .block-container {padding: 0;}
 #        iframe {display: block;}
 #    </style>
-""", unsafe_allow_html=True)
+#""", unsafe_allow_html=True)
 
-fireworks_html = """
+#fireworks_html = """
 #<!DOCTYPE html>
 #<html>
 #<head>

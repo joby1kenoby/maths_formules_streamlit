@@ -24,167 +24,170 @@ age_spouse = st.number_input("Enter age", min_value=0, key="age_spouse")
  # Happy New Year 2027 # 
  
  
-import streamlit as st
-import streamlit.components.v1 as components
+#import streamlit as st
+#import streamlit.components.v1 as components
 
-st.set_page_config(page_title="Happy New Year 2027", page_icon="🎆", layout="wide")
+#st.set_page_config(page_title="Happy New Year 2027", page_icon="🎆", layout="wide")
 
 # Hide default Streamlit padding/header for a clean full-screen look
-st.markdown("""
-    <style>
+#st.markdown("""
+#    <style>
         #MainMenu, footer, header {visibility: hidden;}
-        .block-container {padding: 0;}
-        iframe {display: block;}
-    </style>
+#        .block-container {padding: 0;}
+#        iframe {display: block;}
+#    </style>
 """, unsafe_allow_html=True)
 
 fireworks_html = """
-<!DOCTYPE html>
-<html>
-<head>
-<style>
-  body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100vh;
-    background: #070514;
-    overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-  canvas {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-  }
-  .message {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: #fff;
-    font-size: clamp(2.5rem, 6vw, 5.5rem);
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 100, 150, 0.6);
-    pointer-events: none;
-    z-index: 10;
-  }
-</style>
-</head>
-<body>
-  <div class="message">Happy New Year 2027</div>
-  <canvas id="canvas"></canvas>
+#<!DOCTYPE html>
+#<html>
+#<head>
+#<style>
+#  body, html {
+#    margin: 0;
+#    padding: 0;
+#    width: 100%;
+#    height: 100vh;
+#    background: #070514;
+#    overflow: hidden;
+#    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+#  }
+#  .canvas {
+#    display: block;
+#    position: absolute;
+#    top: 0;
+#    left: 0;
+#  }
+#  .message {
+#    position: absolute;
+#    top: 50%;
+#    left: 50%;
+#    transform: translate(-50%, -50%);
+#    text-align: center;
+#    color: #fff;
+#    font-size: clamp(2.5rem, 6vw, 5.5rem);
+#    font-weight: 800;
+#    letter-spacing: 3px;
+#    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 100, 150, 0.6);
+#    pointer-events: none;
+#    z-index: 10;
+#  }
+#</style>
+#</head>
+#<body>
+#  <div class="message">Happy New Year 2027</div>
+#  <canvas id="canvas"></canvas>
 
-  <script>
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+#  <script>
+#    const canvas = document.getElementById('canvas');
+#    const ctx = canvas.getContext('2d');
+#    canvas.width = window.innerWidth;
+#    canvas.height = window.innerHeight;
 
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
+#    window.addEventListener('resize', () => {
+#      canvas.width = window.innerWidth;
+#      canvas.height = window.innerHeight;
+#    });
 
-    const particles = [];
-    const rockets = [];
-    const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#9b5de5', '#00bbf9', '#fee440'];
+#    const particles = [];
+#    const rockets = [];
+#    const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#9b5de5', '#00bbf9', '#fee440'];
 
-    class Rocket {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = canvas.height;
-        this.targetY = canvas.height * (0.15 + Math.random() * 0.4);
-        this.speed = 6 + Math.random() * 4;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-      }
-      update() {
-        this.y -= this.speed;
-        if (this.y <= this.targetY) {
-          explode(this.x, this.y, this.color);
-          return false;
-        }
-        return true;
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-      }
-    }
+#    class Rocket {
+#      constructor() {
+#        this.x = Math.random() * canvas.width;
+#        this.y = canvas.height;
+#        this.targetY = canvas.height * (0.15 + Math.random() * 0.4);
+#        this.speed = 6 + Math.random() * 4;
+#        this.color = colors[Math.floor(Math.random() * colors.length)];
+#      }
+#      update() {
+#        this.y -= this.speed;
+#        if (this.y <= this.targetY) {
+#          explode(this.x, this.y, this.color);
+#          return false;
+#        }
+#        return true;
+#      }
+#      draw() {
+#        ctx.beginPath();
+#        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+#        ctx.fillStyle = this.color;
+#        ctx.fill();
+#      }
+#    }
 
-    class Particle {
-      constructor(x, y, color) {
-        this.x = x;
-        this.y = y;
-        this.color = color;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 1.5;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.alpha = 1;
-        this.decay = Math.random() * 0.015 + 0.008;
-        this.gravity = 0.05;
-      }
-      update() {
-        this.vx *= 0.98;
-        this.vy *= 0.98;
-        this.vy += this.gravity;
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= this.decay;
-        return this.alpha > 0;
-      }
-      draw() {
-        ctx.save();
-        ctx.globalAlpha = this.alpha;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-        ctx.restore();
-      }
-    }
+#    class Particle {
+#      constructor(x, y, color) {
+#        this.x = x;
+#        this.y = y;
+#        this.color = color;
+#        const angle = Math.random() * Math.PI * 2;
+#        const speed = Math.random() * 5 + 1.5;
+#        this.vx = Math.cos(angle) * speed;
+#        this.vy = Math.sin(angle) * speed;
+#        this.alpha = 1;
+#        this.decay = Math.random() * 0.015 + 0.008;
+#        this.gravity = 0.05;
+#      }
+#      update() {
+#        this.vx *= 0.98;
+#        this.vy *= 0.98;
+#        this.vy += this.gravity;
+#        this.x += this.vx;
+#        this.y += this.vy;
+#        this.alpha -= this.decay;
+#        return this.alpha > 0;
+#      }
+#      draw() {
+#        ctx.save();
+#        ctx.globalAlpha = this.alpha;
+#        ctx.beginPath();
+#        ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+#        ctx.fillStyle = this.color;
+#        ctx.fill();
+#        ctx.restore();
+#      }
+#    }
 
-    function explode(x, y, color) {
-      const count = 65;
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle(x, y, color));
-      }
-    }
+#    function explode(x, y, color) {
+#      const count = 65;
+#      for (let i = 0; i < count; i++) {
+#        particles.push(new Particle(x, y, color));
+#      }
+#    }
 
-    function animate() {
-      ctx.fillStyle = 'rgba(7, 5, 20, 0.2)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+#    function animate() {
+#      ctx.fillStyle = 'rgba(7, 5, 20, 0.2)';
+#      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      if (Math.random() < 0.05) {
-        rockets.push(new Rocket());
-      }
+#      if (Math.random() < 0.05) {
+#        rockets.push(new Rocket());
+#      }
 
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        rockets[i].draw();
-        if (!rockets[i].update()) rockets.splice(i, 1);
-      }
+#     for (let i = rockets.length - 1; i >= 0; i--) {
+#        rockets[i].draw();
+#        if (!rockets[i].update()) rockets.splice(i, 1);
+#      }
 
-      for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].draw();
-        if (!particles[i].update()) particles.splice(i, 1);
-      }
+#      for (let i = particles.length - 1; i >= 0; i--) {
+#        particles[i].draw();
+#        if (!particles[i].update()) particles.splice(i, 1);
+#      }
 
-      requestAnimationFrame(animate);
-    }
+#      requestAnimationFrame(animate);
+#    }
 
-    animate();
-  </script>
-</body>
-</html>
-"""
+#    animate();
+#  </script>
+#</body>
+#</html>
+#"""
 
-components.html(fireworks_html, height=700, scrolling=False)
+#components.html(fireworks_html, height=700, scrolling=False)
+
+
+
 
 
 import streamlit as st 

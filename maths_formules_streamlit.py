@@ -435,3 +435,106 @@ if st.button("Calculate the volume of a sphere"):
     st.success(f"Surrounded to_ **{rounded_up}** (m³)")
     
     
+
+
+
+
+# Formular input with Streamlit and PDF generation
+
+import streamlit as st
+from fpdf import FPDF
+from datetime import date
+
+# Page configuration
+st.set_page_config(page_title="Registration Form", page_icon="📝", layout="centered")
+
+st.title("Personal Information Form")
+st.write("Fill out the details below to generate a printable PDF document.")
+
+# 1. Create the Form
+with st.form("user_info_form"):
+    st.subheader("Personal Details")
+    
+    # Organize inputs into two columns for a cleaner layout
+    col1 = st.columns(1)
+    with col1:
+        first_name = st.text_input("First Name *")
+        last_name = st.text_input("Last Name *")
+        date_of_birthday = st.date_input(
+            "Date of Birth", 
+            value=date(1990, 1, 1), 
+            min_value=date(1900, 1, 1), 
+            max_value=date.today()
+        )
+        age = st.text_input("age")
+        address = st.text_input("Full Address", placeholder="Street, Postal Code, City, Country")
+        nationality = st.text_input("Nationality")
+        profession = st.text_input("profession")
+        email = st.text_input("Email Address")
+        phone = st.text_input("Phone Number")
+        
+        
+
+    # Submit button inside the form
+    submitted = st.form_submit_button("Generate PDF Document", type="primary")
+
+# 2. PDF Generation Function
+def create_pdf(data):
+    pdf = FPDF()
+    pdf.add_page()
+    
+    # Title
+    pdf.set_font("Helvetica", "B", 18)
+    pdf.cell(0, 12, "Personal Information Summary", new_x="LMARGIN", new_y="NEXT", align="C")
+    pdf.ln(5)
+    
+    # Line separator
+    pdf.set_draw_color(200, 200, 200)
+    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.ln(8)
+    
+    # Populate fields
+    for label, value in data.items():
+        pdf.set_font("Helvetica", "B", 11)
+        pdf.cell(50, 8, f"{label}:", new_x="RIGHT", new_y="TOP")
+        
+        pdf.set_font("Helvetica", "", 11)
+        # multi_cell handles long text/addresses that wrap onto multiple lines
+        safe_value = str(value) if value else "N/A"
+        pdf.multi_cell(0, 8, safe_value, new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(2)
+        
+    # Return the PDF as raw bytes (required by Streamlit's download button)
+    return bytes(pdf.output())
+
+# 3. Handle Form Submission
+if submitted:
+    # Basic validation for required fields
+    if not first_name.strip() or not last_name.strip():
+        st.error("Please enter at least a First Name and Last Name.")
+    else:
+        form_data = {
+            "First Name": first_name,
+            "Last Name": last_name,
+            "Date of Birth": date_of_birthday.strftime("%Y-%m-%d"),
+            "Age": age,
+            "Address": address,
+            "Nationality": nationality,
+            "Profession": profession,
+            "Email": email,
+            "Phone": phone
+        }
+        
+        # Generate the PDF bytes
+        pdf_bytes = create_pdf(form_data)
+        file_name = f"{first_name}_{last_name}_info.pdf".replace(" ", "_")
+        
+        st.success("Your PDF is ready! Click below to download or print it.")
+        
+        # Provide the download button
+        st.download_button(
+            label="📥 Download PDF",
+            data=pdf_bytes,
+            file_name=file_name,
+            mime="application/pdf"
+        )
